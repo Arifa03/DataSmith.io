@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-base: #f5f5f7;
+    --surface-raised: #ffffff;
+    --surface-overlay: rgba(255, 255, 255, 0.72);
+    --surface-sunken: #ebebed;
+    --surface-inverse: #1d1d1f;
+    --ink-primary: #1d1d1f;
+    --ink-secondary: #6e6e73;
+    --ink-tertiary: #86868b;
+    --ink-disabled: #c7c7cc;
+    --ink-inverse: #f5f5f7;
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --border-default: rgba(0, 0, 0, 0.1);
+    --border-strong: rgba(0, 0, 0, 0.18);
+  }
+
+  .dark {
+    --surface-base: #000000;
+    --surface-raised: #1c1c1e;
+    --surface-overlay: rgba(28, 28, 30, 0.8);
+    --surface-sunken: #2c2c2e;
+    --surface-inverse: #f5f5f7;
+    --ink-primary: #f5f5f7;
+    --ink-secondary: #98989d;
+    --ink-tertiary: #636366;
+    --ink-disabled: #48484a;
+    --ink-inverse: #1d1d1f;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-default: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.18);
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply font-sans bg-surface-base text-ink-primary;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2;
+  }
+}
+
+@layer components {
+  .text-display {
+    @apply text-[48px] font-semibold tracking-[-0.03em] leading-[1.05];
+  }
+
+  .text-headline {
+    @apply text-[28px] font-semibold tracking-[-0.02em] leading-[1.15];
+  }
+
+  .text-title {
+    @apply text-[17px] font-semibold tracking-[-0.01em] leading-[1.3];
+  }
+
+  .text-body {
+    @apply text-[15px] font-normal tracking-[0] leading-[1.6];
+  }
+
+  .text-caption {
+    @apply text-[12px] font-normal tracking-[0.02em] leading-[1.4];
+  }
+
+  .text-label {
+    @apply text-[11px] font-medium tracking-[0.06em] uppercase;
+  }
+
+  .text-code {
+    @apply font-mono text-[13px] tracking-[-0.01em] leading-[1.6];
+  }
+}
+
+@layer utilities {
+  [data-scrollbar="thin"]::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  [data-scrollbar="thin"]::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  [data-scrollbar="thin"]::-webkit-scrollbar-thumb {
+    @apply bg-border-strong rounded-full;
+  }
+}
