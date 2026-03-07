@@ -7,11 +7,13 @@ export function ThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
+  
   return (
     <NextThemesProvider
       attribute="class"
       defaultTheme="light"
       enableSystem={false}
+      storageKey="datasmith-theme"
       disableTransitionOnChange
     >
       {children}
